@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
@@ -69,19 +69,13 @@ function LogoGeometry({
         geometry.computeVertexNormals();
 
         const material = new THREE.MeshPhysicalMaterial({
-  color,
-  metalness: 0,
-  roughness: 0.08,
-  transmission: 0.95,
-  thickness: 2,
-  ior: 1.5,
-  transparent: true,
-  opacity: 0.85,
-  clearcoat: 1,
-  clearcoatRoughness: 0.03,
-  envMapIntensity: 1.5,
-  side: THREE.FrontSide,
-});
+          color,
+          metalness: 0,
+          roughness: 0.24,
+          clearcoat: 0.9,
+          clearcoatRoughness: 0.18,
+          side: THREE.FrontSide,
+        });
 
         output.push({
           id: `${pathIndex}-${shapeIndex}`,
@@ -109,8 +103,7 @@ function LogoGeometry({
 
     if (!group || mode === "paused") return;
 
-    // Cap delta bach tab9a animation stable
-    // ila FPS hbet
+    // Keep rotation stable when the frame rate drops.
     const dt = Math.min(delta, 0.05);
 
     if (mode === "horizontal") {
@@ -166,28 +159,28 @@ function Scene({
 }) {
   return (
     <>
-      <ambientLight intensity={1.7} />
+      <ambientLight intensity={1.1} />
 
       <hemisphereLight
-        args={["#E7FFFF", "#0B2239", 2]}
+        args={["#E7FFFF", "#082343", 1.1]}
       />
 
       <directionalLight
         position={[4, 6, 7]}
-        intensity={3}
+        intensity={2.2}
         color="#FFFFFF"
       />
 
       <directionalLight
         position={[-5, 2, -5]}
-        intensity={2.5}
+        intensity={1.4}
         color="#08B7B8"
       />
 
       <directionalLight
         position={[1, -5, 3]}
-        intensity={1.4}
-        color="#446BFF"
+        intensity={0.55}
+        color="#08B7B8"
       />
 
       <Suspense fallback={null}>
@@ -213,6 +206,18 @@ export default function AMLogo3D({
   interactive = true,
   className = "",
 }: AMLogo3DProps) {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
   return (
     <div
       className={`relative h-full min-h-[300px] w-full ${className}`}
@@ -236,9 +241,9 @@ export default function AMLogo3D({
         }}
       >
         <Scene
-          mode={mode}
+          mode={reducedMotion ? "paused" : mode}
           speed={speed}
-          interactive={interactive}
+          interactive={interactive && !reducedMotion}
         />
       </Canvas>
     </div>

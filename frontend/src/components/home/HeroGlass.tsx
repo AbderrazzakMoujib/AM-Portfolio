@@ -14,9 +14,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
+  Layers,
   MapPin,
-  Monitor,
-  Palette,
+  PenTool,
   Play,
 } from "lucide-react";
 import styles from "./HeroGlass.module.css";
@@ -47,9 +47,6 @@ type HeroGlassProps = {
   availableForWork?: boolean;
 };
 
-console.log("CSS KEYS:", Object.keys(styles));
-console.log("HERO CLASS:", styles.hero);
-
 const services = [
   {
     id: "development",
@@ -57,25 +54,25 @@ const services = [
     subtitle: "Web · Mobile · APIs",
     Icon: Code2,
     position: styles.cardDevelopment,
-    tone: styles.cardCyan,
+    tone: styles.cardTurquoise,
     float: styles.floatOne,
   },
   {
     id: "uiux",
     title: "UI/UX Design",
     subtitle: "Interfaces · Experiences",
-    Icon: Monitor,
+    Icon: Layers,
     position: styles.cardUiux,
-    tone: styles.cardPurple,
+    tone: styles.cardTurquoise,
     float: styles.floatTwo,
   },
   {
     id: "graphic",
     title: "Graphic Design",
     subtitle: "Branding · Visuals",
-    Icon: Palette,
+    Icon: PenTool,
     position: styles.cardGraphic,
-    tone: styles.cardPurple,
+    tone: styles.cardTurquoise,
     float: styles.floatThree,
   },
   {
@@ -84,7 +81,7 @@ const services = [
     subtitle: "Animation · Storytelling",
     Icon: Play,
     position: styles.cardMotion,
-    tone: styles.cardCyan,
+    tone: styles.cardTurquoise,
     float: styles.floatFour,
   },
 ];
@@ -123,9 +120,9 @@ export default function HeroGlass({
         { opacity: 1, y: 0, duration: 0.7 }
       )
         .fromTo(
-          `.${styles.name}`,
+          `.${styles.nameLine}`,
           { opacity: 0, y: 55 },
-          { opacity: 1, y: 0, duration: 1 },
+          { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 },
           "-=0.35"
         )
         .fromTo(
@@ -217,9 +214,7 @@ export default function HeroGlass({
       className={styles.hero}
       aria-labelledby="hero-title"
     >
-      <div className={styles.backgroundGrid} aria-hidden="true" />
-      <div className={styles.backgroundLight} aria-hidden="true" />
-      <div className={styles.diagonalGlow} aria-hidden="true" />
+      <div className={styles.backgroundShade} aria-hidden="true" />
 
       <div className={styles.container}>
         {/* LEFT — PERSONAL INTRODUCTION */}
@@ -234,8 +229,8 @@ export default function HeroGlass({
           </div>
 
           <h1 id="hero-title" className={styles.name}>
-            <span>{firstName}</span>{" "}
-            <span className={styles.highlight}>
+            <span className={styles.nameLine}>{firstName}</span>
+            <span className={`${styles.nameLine} ${styles.highlight}`}>
               {lastName}
             </span>
           </h1>
@@ -243,9 +238,7 @@ export default function HeroGlass({
           <h2 className={styles.role}>{headline}</h2>
 
           <p className={styles.description}>
-            I build modern web &amp; mobile applications and
-            create meaningful digital experiences through
-            design, code and motion.
+            I build modern web and mobile applications and craft meaningful digital experiences that are functional, beautiful, and impactful.
           </p>
 
           <div className={styles.buttons}>
@@ -269,14 +262,7 @@ export default function HeroGlass({
         {/* RIGHT — ORBIT + 3D LOGO + FLOATING GLASS */}
         <div className={styles.visualWrap}>
           <div ref={visualRef} className={styles.visual}>
-            <div className={styles.orbitGlow} aria-hidden="true" />
-            <div className={styles.orbit} aria-hidden="true" />
-            <div className={styles.orbitInner} aria-hidden="true" />
-
-            <div className={styles.orbitDotOne} aria-hidden="true" />
-            <div className={styles.orbitDotTwo} aria-hidden="true" />
-            <div className={styles.orbitDotThree} aria-hidden="true" />
-            <div className={styles.orbitDotFour} aria-hidden="true" />
+            <div className={styles.platform} aria-hidden="true" />
 
             <div className={styles.logo}>
               <AMLogo3D
